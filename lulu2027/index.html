@@ -464,8 +464,8 @@ html,body,#stage{overflow:clip}
  #finish #friends{height:min(35vw,20 * var(--h))}
  #finish .endButtons{top:67%}
 }
-.pal.mei .earL{transform-origin:139px 140px}
-.pal.mei .earR{transform-origin:399px 140px}
+.pal.mei .earL{transform-origin:150px 150px}
+.pal.mei .earR{transform-origin:388px 150px}
 </style>
 </head>
 <body>
@@ -492,23 +492,40 @@ html,body,#stage{overflow:clip}
 <stop stop-color="#ffdb78"/><stop offset=".34" stop-color="#fac653"/><stop offset=".73" stop-color="#f5b340"/><stop offset="1" stop-color="#c2731e"/></radialGradient>
 <radialGradient id="earShade"><stop stop-color="#e79b35" stop-opacity=".39"/><stop offset="1" stop-color="#e79b35" stop-opacity="0"/></radialGradient>
 <clipPath id="luCrown"><path d="M0 0H115V171L139 168Q158 141 198 121L191 0H343L343 119Q386 136 410 168L439 174V0H561V431H0Z"/></clipPath>
-<radialGradient id="meiFur" cx=".38" cy=".2" r=".82">
-<stop stop-color="#ffdf7a"/><stop offset=".42" stop-color="#ffce59"/><stop offset=".79" stop-color="#fdb940"/><stop offset="1" stop-color="#d78125"/></radialGradient>
-<radialGradient id="meiShell" cx=".5" cy=".55" r=".53">
-<stop stop-color="#eca039"/><stop offset=".67" stop-color="#f7ac3b" stop-opacity=".64"/><stop offset="1" stop-color="#ffca50" stop-opacity="0"/></radialGradient>
-<g id="roundAuricle">
- <circle r="38" fill="url(#meiFur)"/>
- <ellipse cy="1" rx="26" ry="27" fill="url(#meiShell)"/>
- <path d="M-31 -17 Q-21 -36 1 -35" stroke="#ffeda3" opacity=".64" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-</g>
-<clipPath id="meiCrown"><path d="M0 160H132 Q167 97 269 99 Q372 97 406 160H561V701H0Z"/></clipPath>
 <radialGradient id="lace" cx=".42" cy=".24" r=".82"><stop stop-color="#fffef5"/><stop offset=".54" stop-color="#fff4df"/><stop offset=".8" stop-color="#f6d3aa"/><stop offset="1" stop-color="#bb7958"/></radialGradient>
 <radialGradient id="kumquat" cx=".36" cy=".2" r=".85"><stop stop-color="#ffda6c"/><stop offset=".5" stop-color="#ffa124"/><stop offset=".86" stop-color="#fa770c"/><stop offset="1" stop-color="#c54b07"/></radialGradient>
 <linearGradient id="bud" x2=".28" y2="1"><stop stop-color="#f1f8a4"/><stop offset=".52" stop-color="#bcd34d"/><stop offset="1" stop-color="#5f8226"/></linearGradient>
-<g id="meiRoots"><path d="M104 130 Q114 147 125 178 Q157 148 190 123 L149 116Z M434 130 Q424 147 413 178 Q381 148 348 123 L389 116Z" fill="#fab839"/></g>
+
+<radialGradient id="meiButter" cx=".46" cy=".36" r=".58">
+ <stop stop-color="#ffde80"/><stop offset=".45" stop-color="#ffd467"/><stop offset=".72" stop-color="#ffc455"/><stop offset=".91" stop-color="#ea9138"/><stop offset="1" stop-color="#bc6023"/>
+</radialGradient>
+
+<radialGradient id="meiPeach" gradientUnits="userSpaceOnUse" cx="261" cy="283" r="192" gradientTransform="translate(0 80) scale(1 .72)">
+ <stop stop-color="#ffa345"/><stop offset=".34" stop-color="#ff9636"/><stop offset=".81" stop-color="#fc8731"/><stop offset="1" stop-color="#d7651a"/>
+</radialGradient>
+<radialGradient id="velvet" cx=".5" cy=".5" r=".5">
+ <stop stop-color="white"/><stop offset=".76" stop-color="white"/><stop offset=".9" stop-color="white" stop-opacity=".94"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<mask id="softSnout"><ellipse cx="269" cy="324" rx="185" ry="122" fill="url(#velvet)"/></mask>
+<radialGradient id="meiEarTip" cx=".3" cy=".15" r=".95">
+ <stop stop-color="#ffe798"/><stop offset=".38" stop-color="#ffcb5a"/><stop offset=".82" stop-color="#f1a438"/><stop offset="1" stop-color="#d47c24"/>
+</radialGradient>
+<radialGradient id="innerTip"><stop stop-color="#e69132"/><stop offset="1" stop-color="#ffb349" stop-opacity="0"/></radialGradient>
+<g id="earTip">
+ <path d="M-8 24C-22 13 -23 -12 -11 -17C1 -23 17 -10 20 2L13 21Z" fill="url(#meiEarTip)"/>
+ <ellipse cx="0" cy="2" rx="14" ry="17" fill="url(#innerTip)"/>
+</g>
+<path id="meiOval" d="M269 93 C192 93 148 139 116 206 C80 282 100 343 155 378 C215 417 323 417 383 378 C438 343 458 282 422 206 C390 139 346 93 269 93Z"/>
+
+<g id="meiHead">
+ <use href="#meiOval" fill="url(#meiButter)"/>
+
+
+  <use href="#meiOval" fill="url(#meiPeach)" mask="url(#softSnout)"/>
+</g>
 <g id="bonnet">
-<path d="M132 161 C163 58 375 58 406 161 Q365 104 269 103 Q170 104 132 161" fill="#ebbd90"/><g transform="translate(269.00 96.00) rotate(0.00)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(244.65 97.52) rotate(-7.16)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(293.35 97.52) rotate(7.16)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(221.09 102.03) rotate(-14.56)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(316.91 102.03) rotate(14.56)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(199.08 109.38) rotate(-22.47)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(338.92 109.38) rotate(22.47)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(179.32 119.33) rotate(-31.18)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(358.68 119.33) rotate(31.18)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(162.47 131.57) rotate(-41.01)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(375.53 131.57) rotate(41.01)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(149.05 145.70) rotate(-52.24)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g><g transform="translate(388.95 145.70) rotate(52.24)"><path d="M-16 -3C-16 -19 9 -22 15 -7Q20 5 15 13C10 22 -9 17 -14 12Q-18 8 -16 -3" fill="url(#lace)"/></g>
-<g transform="translate(269 65) rotate(4)">
+<path d="M135 167 C162 58 376 58 403 167 C360 86 178 86 135 167" fill="#d49047" opacity=".45"/>
+<g transform="translate(269.0 96.0) rotate(0.0)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(247.5 97.5) rotate(-7.8)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(290.5 97.5) rotate(7.8)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(226.5 101.8) rotate(-15.7)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(311.5 101.8) rotate(15.7)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(206.5 108.9) rotate(-23.7)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(331.5 108.9) rotate(23.7)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(188.0 118.7) rotate(-32.0)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(350.0 118.7) rotate(32.0)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(171.4 130.8) rotate(-40.5)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(366.6 130.8) rotate(40.5)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(157.0 145.1) rotate(-49.3)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(381.0 145.1) rotate(49.3)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(145.2 161.1) rotate(-58.5)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(392.8 161.1) rotate(58.5)"><path d="M-14 -4 C-13 -17 6 -20 12 -10 Q19 -2 13 12 Q8 21 0 16 Q-16 11 -14 -4" fill="url(#lace)"/></g><g transform="translate(269 65) rotate(4)">
 <path d="M0 -11Q-4 -20 0 -34" stroke="#7b8127" stroke-width="5" fill="none" stroke-linecap="round"/>
 <path d="M0 -31C-30 -32 -35 -63 -13 -53Q-2 -48 0 -31M0 -31C4 -62 37 -62 23 -43Q14 -33 0 -31" fill="url(#bud)" stroke="#dbe585" stroke-width=".75"/>
 <ellipse rx="42" ry="29" fill="url(#kumquat)"/>
@@ -517,7 +534,7 @@ html,body,#stage{overflow:clip}
 <path d="M-25 -14 Q-19 -19 -11 -19" stroke="#fff7b9" stroke-linecap="round" stroke-width="4" fill="none" opacity=".68"/>
 <ellipse cy="-26" rx="6" ry="1.9" fill="#b56612" opacity=".62"/>
 </g></g>
-<clipPath id="chinMei"><path d="M0 0H561V334L385 377C327 414 205 416 149 377L0 335Z"/></clipPath>
+
 <clipPath id="chinLu"><path d="M0 0H561V331L430 367 C371 424 173 422 119 367 L0 332Z"/></clipPath>
 <clipPath id="capHead"><path d="M0 0 H561 V326 L424 367 Q285 454 123 365 L0 327Z"/></clipPath>
 <clipPath id="bodyLu"><path d="M0 372H122 C173 419 380 424 428 373H561V701H0Z"/></clipPath>
@@ -929,9 +946,7 @@ html,body,#stage{overflow:clip}
  <path class="teeth" fill="url(#tooth)"/></g>
  </g></g></g></g></g>
  <g class="pops"><use href="#capLove"/><use href="#capStar"/><use href="#capLove"/></g></g></g></g><g transform="translate(326 -7) scale(.191)"><g transform="scale(2)"><g class="pal mei" data-pal="mei" data-scene="post"><path d="M167 357H366L372 386Q281 438 158 386Z" fill="url(#neckGold)"/><g clip-path="url(#bodyMei)"><use href="#lulu-mei" transform="scale(.5)"/></g><g class="jump"><g class="breath">
- <g class="nod"><g transform="translate(0 5)"><use href="#meiRoots"/>
-<g class="ear earL"><use href="#roundAuricle" x="127" y="113"/></g><g class="ear earR"><use href="#roundAuricle" x="411" y="113"/></g><g clip-path="url(#chinMei)"><g clip-path="url(#meiCrown)"><use href="#lulu-mei" transform="scale(.5)"/></g></g><use href="#bonnet"/><g transform="translate(205 193) scale(1 1.11)">
- <ellipse rx="56" ry="38" fill="url(#skinMei)"/>
+ <g class="nod"><g transform="translate(0 5)"><g class="ear earL"><use href="#earTip" transform="translate(143 135) rotate(-14)"/></g><g class="ear earR"><use href="#earTip" transform="translate(395 135) scale(-1 1) rotate(-14)"/></g><use href="#meiHead"/><use href="#bonnet"/><g transform="translate(205 193) scale(1 1.11)">
  <g class="eyelid">
  <clipPath id="eyepostmeiL" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyepostmeiL)">
@@ -943,7 +958,6 @@ html,body,#stage{overflow:clip}
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
  <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
  </g></g><g transform="translate(342 193) scale(1 1.11)">
- <ellipse rx="56" ry="38" fill="url(#skinMei)"/>
  <g class="eyelid">
  <clipPath id="eyepostmeiR" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyepostmeiR)">
@@ -956,8 +970,7 @@ html,body,#stage{overflow:clip}
  <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
  </g></g>
  <g class="rouge"><ellipse cx="153" cy="252" rx="50" ry="27" fill="url(#peach)"/><ellipse cx="398" cy="252" rx="50" ry="27" fill="url(#peach)"/></g>
- <g transform="translate(275 350)">
- <ellipse rx="61" ry="32" fill="url(#skinLip)"/>
+ <g transform="translate(270 350)">
  <clipPath id="lipeyepostmei"><path class="lipClip"/></clipPath>
  <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="3.3" stroke-linejoin="round"/>
  <g clip-path="url(#lipeyepostmei)"><path class="tongue" fill="#ff8682"/>
@@ -1203,9 +1216,7 @@ html,body,#stage{overflow:clip}
  <path class="teeth" fill="url(#tooth)"/></g>
  </g></g></g></g></g>
  <g class="pops"><use href="#capLove"/><use href="#capStar"/><use href="#capLove"/></g></g></g></g><g transform="translate(381 287.4) scale(.154)"><g transform="scale(2)"><g class="pal mei" data-pal="mei" data-scene="lucky"><g class="jump"><g class="breath"><path d="M167 357H366L372 386Q281 438 158 386Z" fill="url(#neckGold)"/><g clip-path="url(#bodyMei)"><use href="#lulu-mei" transform="scale(.5)"/></g>
- <g class="nod"><g transform="translate(0 5)"><use href="#meiRoots"/>
-<g class="ear earL"><use href="#roundAuricle" x="127" y="113"/></g><g class="ear earR"><use href="#roundAuricle" x="411" y="113"/></g><g clip-path="url(#chinMei)"><g clip-path="url(#meiCrown)"><use href="#lulu-mei" transform="scale(.5)"/></g></g><use href="#bonnet"/><g transform="translate(205 193) scale(1 1.11)">
- <ellipse rx="56" ry="38" fill="url(#skinMei)"/>
+ <g class="nod"><g transform="translate(0 5)"><g class="ear earL"><use href="#earTip" transform="translate(143 135) rotate(-14)"/></g><g class="ear earR"><use href="#earTip" transform="translate(395 135) scale(-1 1) rotate(-14)"/></g><use href="#meiHead"/><use href="#bonnet"/><g transform="translate(205 193) scale(1 1.11)">
  <g class="eyelid">
  <clipPath id="eyeluckymeiL" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyeluckymeiL)">
@@ -1217,7 +1228,6 @@ html,body,#stage{overflow:clip}
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
  <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
  </g></g><g transform="translate(342 193) scale(1 1.11)">
- <ellipse rx="56" ry="38" fill="url(#skinMei)"/>
  <g class="eyelid">
  <clipPath id="eyeluckymeiR" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyeluckymeiR)">
@@ -1230,8 +1240,7 @@ html,body,#stage{overflow:clip}
  <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
  </g></g>
  <g class="rouge"><ellipse cx="153" cy="252" rx="50" ry="27" fill="url(#peach)"/><ellipse cx="398" cy="252" rx="50" ry="27" fill="url(#peach)"/></g>
- <g transform="translate(275 350)">
- <ellipse rx="61" ry="32" fill="url(#skinLip)"/>
+ <g transform="translate(270 350)">
  <clipPath id="lipeyeluckymei"><path class="lipClip"/></clipPath>
  <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="3.3" stroke-linejoin="round"/>
  <g clip-path="url(#lipeyeluckymei)"><path class="tongue" fill="#ff8682"/>
@@ -1317,9 +1326,7 @@ html,body,#stage{overflow:clip}
    <g transform="translate(108 196)"><g class="footPivot"><g transform="scale(.1365) translate(-534 -1382)"><g transform="scale(2)"><g class="pal mei" data-pal="mei" data-scene="finish"><g class="jump"><g class="breath"><path d="M167 357H366L372 386Q281 438 158 386Z" fill="url(#neckGold)"/><g clip-path="url(#bodyMei)"><path d="M142 418Q112 467 137 520L175 506L178 432Z" fill="#bf2531"/><path d="M389 418 Q413 467 404 524L362 506L363 432Z" fill="url(#sleeveRose)"/><g clip-path="url(#meiCore)"><g clip-path="url(#capDress)"><use href="#lulu-mei" transform="scale(.5)"/></g></g></g>
  <g class="sleeveLinks" stroke="url(#sleeveRose)" stroke-width="72" stroke-linecap="round" fill="none" visibility="hidden"><path/><path/></g>
  <g class="otherPaw"><g clip-path="url(#meiRight)"><use href="#lulu-mei" transform="scale(.5)"/></g></g><g class="wave"><g clip-path="url(#capPink)"><use href="#lulu-mei" transform="scale(.5)"/></g></g>
- <g class="nod"><g transform="translate(0 5)"><use href="#meiRoots"/>
-<g class="ear earL"><use href="#roundAuricle" x="127" y="113"/></g><g class="ear earR"><use href="#roundAuricle" x="411" y="113"/></g><g clip-path="url(#chinMei)"><g clip-path="url(#meiCrown)"><use href="#lulu-mei" transform="scale(.5)"/></g></g><use href="#bonnet"/><g transform="translate(205 193) scale(1 1.11)">
- <ellipse rx="56" ry="38" fill="url(#skinMei)"/>
+ <g class="nod"><g transform="translate(0 5)"><g class="ear earL"><use href="#earTip" transform="translate(143 135) rotate(-14)"/></g><g class="ear earR"><use href="#earTip" transform="translate(395 135) scale(-1 1) rotate(-14)"/></g><use href="#meiHead"/><use href="#bonnet"/><g transform="translate(205 193) scale(1 1.11)">
  <g class="eyelid">
  <clipPath id="eyefinishmeiL" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyefinishmeiL)">
@@ -1331,7 +1338,6 @@ html,body,#stage{overflow:clip}
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
  <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
  </g></g><g transform="translate(342 193) scale(1 1.11)">
- <ellipse rx="56" ry="38" fill="url(#skinMei)"/>
  <g class="eyelid">
  <clipPath id="eyefinishmeiR" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyefinishmeiR)">
@@ -1344,8 +1350,7 @@ html,body,#stage{overflow:clip}
  <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
  </g></g>
  <g class="rouge"><ellipse cx="153" cy="252" rx="50" ry="27" fill="url(#peach)"/><ellipse cx="398" cy="252" rx="50" ry="27" fill="url(#peach)"/></g>
- <g transform="translate(275 350)">
- <ellipse rx="61" ry="32" fill="url(#skinLip)"/>
+ <g transform="translate(270 350)">
  <clipPath id="lipeyefinishmei"><path class="lipClip"/></clipPath>
  <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="3.3" stroke-linejoin="round"/>
  <g clip-path="url(#lipeyefinishmei)"><path class="tongue" fill="#ff8682"/>
