@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="timepost-release" content="2027.04">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="timepost-release" content="2027.04.1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#061535">
@@ -452,6 +452,12 @@ html,body,#stage{overflow:clip}
 .pal .rouge{transform-origin:275px 253px}
 .pal .nod{transition:transform .52s cubic-bezier(.33,.04,.24,1)}
 @media(prefers-reduced-motion:reduce){.pal .nod{transition:none}}
+/* Feet stay planted even when the two faces move independently. */
+#finish.current #friends .breath{animation:none}
+@media (orientation:landscape){
+ #finish #friends{height:min(35vw,20 * var(--h))}
+ #finish .endButtons{top:67%}
+}
 </style>
 </head>
 <body>
@@ -1260,13 +1266,18 @@ html,body,#stage{overflow:clip}
    <button class="night-btn" id="replay"><svg aria-hidden="true" class="arr"><use href="#again"/></svg>再看一次</button>
    <button class="gold-btn" id="encore"><svg aria-hidden="true" class="btn-icon"><use href="#fireworkIcon"/></svg>再放一场烟花</button>
  </div>
- <button id="friends" aria-label="点点噜噜和噜妹，挥手放烟花">
+ <button id="friends" aria-label="点点噜噜和噜妹，一起跳起来、挥手放烟花">
   <svg viewBox="0 0 360 210" overflow="visible" aria-hidden="true">
-   <ellipse cx="180" cy="195" rx="138" ry="13" fill="#48639f" opacity=".42"/>
-   <ellipse cx="180" cy="196" rx="135" ry="7" fill="#fff3e1" opacity=".33"/>
+   <g id="pairShadows" fill="#273a6b">
+    <ellipse cx="108" cy="196" rx="57" ry="8" opacity=".28"/>
+    <ellipse cx="252" cy="196" rx="57" ry="8" opacity=".28"/>
+    <ellipse cx="108" cy="196" rx="41" ry="4" opacity=".26"/>
+    <ellipse cx="252" cy="196" rx="41" ry="4" opacity=".26"/>
+   </g>
    <use href="#spark" transform="translate(35 84) scale(.61)" color="#ffd38c"/>
    <use href="#spark" transform="translate(324 109) scale(.48)" color="#ffd38c"/>
-   <g transform="translate(31 -5) scale(.141)"><g transform="scale(2)"><g class="pal mei" data-pal="mei" data-scene="finish"><g class="jump"><g class="breath"><path d="M167 357H366L372 386Q281 438 158 386Z" fill="url(#neckGold)"/><g clip-path="url(#bodyMei)"><path d="M142 418Q112 467 137 520L175 506L178 432Z" fill="#bf2531"/><g clip-path="url(#capDress)"><use href="#lulu-mei" transform="scale(.5)"/></g></g><g class="wave"><g clip-path="url(#capPink)"><use href="#lulu-mei" transform="scale(.5)"/></g></g>
+   <g id="pairFlight">
+   <g transform="translate(108 196)"><g class="footPivot"><g transform="scale(.14944) translate(-534 -1382)"><g transform="scale(2)"><g class="pal mei" data-pal="mei" data-scene="finish"><g class="jump"><g class="breath"><path d="M167 357H366L372 386Q281 438 158 386Z" fill="url(#neckGold)"/><g clip-path="url(#bodyMei)"><path d="M142 418Q112 467 137 520L175 506L178 432Z" fill="#bf2531"/><g clip-path="url(#capDress)"><use href="#lulu-mei" transform="scale(.5)"/></g></g><g class="wave"><g clip-path="url(#capPink)"><use href="#lulu-mei" transform="scale(.5)"/></g></g>
  <g class="nod"><g transform="translate(0 5)"><g clip-path="url(#chinMei)">
  <g class="ear earL"><g transform="translate(158 128)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g><g class="ear earR"><g transform="translate(379 126)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g>
  <g clip-path="url(#meiCrown)"><use href="#lulu-mei" transform="scale(.5)"/></g></g><g transform="translate(205 193) scale(1 1.11)">
@@ -1302,7 +1313,8 @@ html,body,#stage{overflow:clip}
  <g clip-path="url(#lipeyefinishmei)"><path class="tongue" fill="#ff8682"/>
  <path class="teeth" fill="url(#tooth)"/></g>
  </g></g></g></g></g>
- <g class="pops"><use href="#capLove"/><use href="#capStar"/><use href="#capLove"/></g></g></g></g><g transform="translate(166 -9) scale(.15)"><g transform="scale(2)"><g class="pal lu" data-pal="lu" data-scene="finish"><g class="jump"><g class="breath"><path d="M155 349H392L416 382Q300 449 131 382Z" fill="url(#neckGold)"/><g clip-path="url(#bodyLu)"><path d="M361 426Q421 451 419 524L336 516L336 431Z" fill="#9a211c"/><g clip-path="url(#capCoat)"><use href="#lulu-happy" transform="scale(.5)"/></g></g><g class="wave"><g clip-path="url(#capSleeve)"><use href="#lulu-happy" transform="scale(.5)"/></g></g>
+ <g class="pops"><use href="#capLove"/><use href="#capStar"/><use href="#capLove"/></g></g></g></g></g></g>
+   <g transform="translate(252 196)"><g class="footPivot"><g transform="scale(.15) translate(-551 -1374)"><g transform="scale(2)"><g class="pal lu" data-pal="lu" data-scene="finish"><g class="jump"><g class="breath"><path d="M155 349H392L416 382Q300 449 131 382Z" fill="url(#neckGold)"/><g clip-path="url(#bodyLu)"><path d="M361 426Q421 451 419 524L336 516L336 431Z" fill="#9a211c"/><g clip-path="url(#capCoat)"><use href="#lulu-happy" transform="scale(.5)"/></g></g><g class="wave"><g clip-path="url(#capSleeve)"><use href="#lulu-happy" transform="scale(.5)"/></g></g>
  <g class="nod"><g transform="translate(0 5)"><g clip-path="url(#chinLu)">
  <g class="ear earL"><g transform="translate(161 138)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g><g class="ear earR"><g transform="translate(391 138)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g>
  <g clip-path="url(#luCrown)"><use href="#lulu-happy" transform="scale(.5)"/></g></g><g transform="translate(198 195) scale(1 1)">
@@ -1339,6 +1351,7 @@ html,body,#stage{overflow:clip}
  <path class="teeth" fill="url(#tooth)"/></g>
  </g></g></g></g></g>
  <g class="pops"><use href="#capLove"/><use href="#capStar"/><use href="#capLove"/></g></g></g></g>
+   </g></g></g>
   </svg>
  </button>
 </section>
@@ -1622,12 +1635,12 @@ const FX=(function(){
   near.globalAlpha=1
  }
  // A ballistic ascent, drag on the stars, gravity on the cooling embers.
- function launch(nx,ny,palette,kind,large=1,fromFinger=false){
+ function launch(nx,ny,palette,kind,large=1,fromFinger=false,accent=null){
    if(rockets.length>11)rockets.shift();
    const x=nx*W,y=ny*H;
    const height=Math.max(H*(portrait?.904:.85),y+.14*H);
    const dist=Math.min(Math.sqrt(Math.max(0,(height-y)/H)),1);
-   rockets.push({x,y,sx:clamp(x+rand(-.12,.12)*W,W*.06,W*.94),sy:height,spin:rand(4,10)*scale,
+   rockets.push({x,y,accent,sx:clamp(x+rand(-.12,.12)*W,W*.06,W*.94),sy:height,spin:rand(4,10)*scale,
       pal:palette??Math.floor(Math.random()*palettes.length),kind:kind||choose(['dahlia','peony','ring','willow','peony','crackle']),large,t:clock,
       dur:quiet?200:(fromFinger?260+295*dist:405+485*dist)})
  }
@@ -1645,7 +1658,7 @@ const FX=(function(){
  }
  const citrus=citrusSamples();
  function explode(rocket,t){
-  if(act==="finish"&&!quiet)beat(rocket.x);
+  if(act==="finish"&&!quiet)dance.beat(rocket);
   const {x,y,pal,kind,large}=rocket,cols=palettes[pal];
   if(t>soundAt){
     Music.effect('pop',rand(.25,.44)*Math.min(1.28,large),rand(.84,1.1)/Math.sqrt(large),.035);
@@ -1881,7 +1894,7 @@ const FX=(function(){
   advance(ms);
   const delta=clock-prevAir;
   if(delta>=(quiet?180:(act==='sky'||act==='finish'?42:30))){drawAir(clock,Math.min(delta,220)/1000,act!=='joke');prevAir=clock}
-  fireworks(clock);drawFront(clock);
+  fireworks(clock);dance.tick();drawFront(clock);
   requestAnimationFrame(draw)
  }
  function restart(){
@@ -1915,6 +1928,7 @@ function transition(next,style='soft',immediate=false){
  const old=$(act),key=act;
  if(!$(next))return;
  stage.classList.add('busy');busy=true;
+ if(key==='finish'){dance.reset();cancel('stillPair')}
  cancel(key);cancel('pet');cancel('showcase');cancel('fireprompt');
  old.setAttribute('inert','');old.setAttribute('aria-hidden','true');
  if(document.activeElement&&old.contains(document.activeElement))document.activeElement.blur();
@@ -1962,7 +1976,7 @@ function sign(){
  later(quiet?330:1780,()=>transition('sky','soft',true))
 }
 onButton('accept',sign);onButton('unseal',sign);
-let pets=0,lastBeat=-1e4,palScene='',nextLook=0;
+let pets=0,palScene='',nextLook=0;
 const pals=Array.from(document.querySelectorAll('.pal'));
 const visiblePals=()=>pals.filter(p=>p.dataset.scene===act);
 const pickTime=(a,b)=>clock+rand(a,b);
@@ -2115,7 +2129,7 @@ function palTick(){
   if(!p.hold){
    if(meet&&!p.turnEnd){
     const d=p.dataset.pal==='lu'?1:-1;
-    tilt(p,d*rand(2.5,4),rand(1100,1540));aim(p,act==='post'?d*5.8:d*3,1.1);
+    if(act!=='finish')tilt(p,d*rand(2.5,4),rand(1100,1540));aim(p,act==='post'?d*5.8:d*3,1.1);
    }else if(clock>=p.glanceAt&&!p.turnEnd){
     aim(p,rand(-3.3,3.3),rand(-1.6,1.9),rand(142,195));p.glanceAt=pickTime(900,2200)
    }
@@ -2169,18 +2183,135 @@ function groupMood(name){
   if(name==='cheer'){popPal(p,true,i*125);love(p);twitch(p,i)}
  })
 }
-function beat(x){
- if(clock-lastBeat<980)return;
- lastBeat=clock;
- visiblePals().forEach((p,i)=>{
-  if(p.reactAt||p.hold>clock+240)return;
-  const lead=(x<W/2)===(i===0);
-  popPal(p,lead,lead?0:140);
-  aim(p,clamp((x/W-.5)*7,-3,3),-1.5);
-  mood(p,lead?'beam':'fond',590)
- })
-}
+// The two shoes are registered at y=196 in the same SVG. One flight path
+// moves both; the two local pivots only turn each figure around its own feet.
+const dance=(()=>{
+ const group=$('pairFlight'), poses=group.querySelectorAll('.footPivot');
+ const shadows=$('pairShadows'), pair=palScenePairs.finish;
+ const crouch=124, flight=478, land=crouch+flight, settle=154;
+ const cycle=land+settle, height=114*.30, reveal=8250;
+ let start=0, jump=null, pending=false, count=0,autoCount=0,freeAt=0;
+ function transform(y,angle,width,tall,turn){
+  attr(group,'transform','translate(0 '+f2(-y)+')');
+  const pose='rotate('+f2(angle)+') skewX('+f2(turn)+') scale('+width.toFixed(4)+' '+tall.toFixed(4)+')';
+  for(const pivot of poses)attr(pivot,'transform',pose);
+  attr(shadows,'opacity',f2(1-.64*y/height))
+ }
+ function reset(){
+  jump=null;pending=false;count=autoCount=0;start=clock;
+  // Protect the complete reveal including the signature and the buttons.
+  freeAt=start+reveal;
+  transform(0,0,1,1,0);
+  for(const el of group.querySelectorAll('.wave,.nod,.pops use'))el.motion?.cancel()
+ }
+ function wave(p,i){
+  const arm=p.querySelector('.wave'),side=i===0?1:-1;
+  playPart(arm,[0,88,64,102,55,0].map(a=>'rotate('+side*a+'deg)'),cycle,0)
+ }
+ function heart(p,i){
+  if(quiet)return;
+  const el=p.querySelector('.pops use'),side=i?1:-1;
+  const at=(x,y,k)=>'translate('+(275+side*x)+'px,'+y+'px) scale('+k+')';
+  el.motion?.cancel();
+  el.motion=el.animate([
+   {opacity:0,transform:at(132,130,.3)},
+   {opacity:1,offset:.34,transform:at(172,35,1.55)},
+   {opacity:.94,offset:.64,transform:at(180,-18,1.4)},
+   {opacity:0,transform:at(198,-108,.75)}
+  ],{duration:850,easing:'ease-out'})
+ }
+ function begin(twice=false,tap=false){
+  const sign=++count%2?1:-1;
+  jump={at:clock,again:twice,sign,landed:false,turning:tap,tap};
+  pair.forEach((p,i)=>{
+   p.turnEnd=0;p.head.style.transform='none';
+   wave(p,i);
+   if(tap)playPart(p.head,['none','translateX('+(sign*15)+'px) rotate('+sign*1.4+'deg)','translateX('+(-sign*4)+'px)','none'],land,0);
+   mood(p,tap?'wow':i===count%2?'cheer':'beam',tap?800:730,140);
+   aim(p,sign*(tap?5:2),-1.1,145);
+   if(!tap)twitch(p,i,.66)
+  })
+ }
+ function powder(){
+  const m=shadows.getScreenCTM();
+  if(!m)return;
+  for(const x of [108,252]){
+   const px=m.a*x+m.c*196+m.e,py=m.b*x+m.d*196+m.f;
+   for(const side of [-1,1])FX.embers(px+side*m.a*23,py-2,['#fffef6','#d4f2ff','#fff0bf'],6,.47)
+  }
+ }
+ function tick(){
+  if(quiet||act!=='finish'||busy)return;
+  if(!jump&&pending&&clock>=freeAt){pending=false;begin(false,true)}
+  if(!jump){
+   const chest=.008*(1-Math.cos((clock-start)*TAU/3340));
+   transform(0,0,1,1+chest,0);return
+  }
+  const j=jump,age=clock-j.at;
+  if(j.tap&&age>=162){
+   j.tap=false;
+   pair.forEach((p,i)=>{
+    mood(p,(count+i)%3===0?'wink':i?'beam':'cheer',650,155);
+    aim(p,0,-1);twitch(p,i);heart(p,i)
+   })
+  }
+  if(age>=land&&!j.landed){j.landed=true;powder()}
+  if(age>=cycle){
+   transform(0,0,1,1,0);
+   jump=null;
+   if(j.again&&!pending)begin();
+   return
+  }
+  const u=clamp((age-crouch)/flight),arc=4*u*(1-u);
+  const ready=Math.sin(Math.PI*clamp(age/crouch));
+  const squash=Math.sin(Math.PI*clamp((age-land)/settle));
+  const press=.073*ready+.085*squash;
+  const angle=j.sign*2.25*arc;
+  // Let eyes and shoulders lead a small turn, then face forward for landing.
+  const turn=Math.sin(Math.PI*clamp(age/land));
+  const look=j.turning?Math.sin(Math.PI*clamp(age/390)):0;
+  transform(height*arc,angle,1+.56*press-.065*turn-.065*look,1-press,j.sign*(1.85*turn-2.8*look))
+ }
+ function beat(r){
+  if(busy||quiet||jump||pending||clock<freeAt)return;
+  if($('finish').classList.contains('showing')){
+   if(r.accent==='single'||r.accent==='double')begin(r.accent==='double');
+   return
+  }
+  if(r.accent||r.large<.86||clock-start<10000)return;
+  begin(++autoCount%3===0);
+  freeAt=clock+2950
+ }
+ function tap(){
+  pair.forEach(p=>{p.taps++;p.reactAt=0});
+  Music.effect('ding',.43,1.26);
+  if(quiet){
+   pair.forEach(p=>mood(p,'smile'));
+   cancel('stillPair');
+   later(940,()=>pair.forEach(p=>mood(p,'rest')),'stillPair');
+   return
+  }
+  // A fast second tap queues one more whole jump, never a mid-air restart.
+  const intro=clock-start<reveal;
+  if(jump||intro){
+   pending=true;
+   pair.forEach((p,i)=>{heart(p,i);wave(p,i);mood(p,i?'smile':'wink',640)});
+   if(!intro)freeAt=clock
+  }else begin(false,true);
+  FX.launch(.26,.345,0,'citrus',.73,true,'heart');
+  FX.launch(.74,.345,1,'peony',.73,true,'heart')
+ }
+ function show(){
+  freeAt=Math.max(start+reveal,clock);
+  // A queued greeting during the reveal joins the first accented pair.
+  pending=false;
+  if(jump)jump.again=false
+ }
+ return {tick,reset,beat,tap,show}
+})();
+
 reduceMatch.addEventListener?.('change',e=>{
+ dance.reset();cancel('stillPair');
  if(!e.matches){palScene='';return}
  pals.forEach(p=>{
   p.classList.remove('shut');p.reactAt=0;p.head.style.transform='none';p.blinkStart=-1e4;
@@ -2388,6 +2519,7 @@ onButton('collect',()=>{if(!drawing&&draws){cancel('goodies');Music.effect('page
 
 let encoreCount=0;
 enters.finish=()=>{
+  dance.reset();
   encoreCount=0;
   $('finish').classList.remove('showing');
   $('encore').disabled=$('replay').disabled=true;
@@ -2399,31 +2531,25 @@ enters.finish=()=>{
   later(quiet?320:7150,()=>{$('encore').disabled=$('replay').disabled=false})
 };
 $('finish').addEventListener('click',playSky);
-onButton('friends',e=>{
- touchPal(e,'friends');
- Music.effect('ding',.43,1.26);
- FX.launch(.5,.275,0,'citrus',1.34,true);
- FX.embers(W*.5,H*.893,['#fff5c2','#ffbf47'],42,1.4);
-
-});
+onButton('friends',dance.tap);
 onButton('encore',()=>{
  const f=$('finish');
  if(f.classList.contains('showing')){
    FX.launch(rand(.18,.82),rand(.14,.55),undefined,'crackle',1,true);
    return
  }
- encoreCount++;f.classList.add('showing');FX.auto(false);
+ encoreCount++;f.classList.add('showing');dance.show();FX.auto(false);
  Music.effect('ding',.49,1.24);
  const base=(encoreCount-1)*2;
- const cue=(ms,x,y,p,k,r)=>later(ms,()=>FX.launch(encoreCount%2?x:1-x,y,(base+p)%8,k,r),'showcase');
+ const cue=(ms,x,y,p,k,r,accent=null)=>later(ms,()=>FX.launch(encoreCount%2?x:1-x,y,(base+p)%8,k,r,false,accent),'showcase');
  cue(0,.5,.32,0,'willow',1.45);
- cue(370,.29,.285,1,'peony',1.08);cue(440,.71,.285,2,'peony',1.08);
+ cue(390,.29,.285,1,'peony',1.08,'single');cue(390,.71,.285,2,'peony',1.08);
  cue(1020,.16,.42,3,'ring',1);cue(1130,.84,.42,3,'ring',1);
  cue(1470,.51,.21,5,'dahlia',1.18);
  cue(1880,.3,.45,6,'crackle',.91);cue(2050,.7,.44,6,'crackle',.91);
- cue(2590,.5,.31,0,'citrus',1.44);
+ cue(2590,.5,.31,0,'citrus',1.44,'double');
  for(let i=0;i<7;i++)cue(3550+119*i,.085+.139*i,.5-Math.sin(i/6*Math.PI)*.29,i+1,i%2?'dahlia':'peony',.75);
- cue(4690,.25,.34,4,'willow',1.3);cue(4720,.75,.34,4,'willow',1.3);
+ cue(4700,.25,.34,4,'willow',1.3,'single');cue(4700,.75,.34,4,'willow',1.3);
  cue(4780,.5,.27,0,'crackle',1.58);
  later(6960,()=>{f.classList.remove('showing');FX.auto(1280)},'showcase')
 });
