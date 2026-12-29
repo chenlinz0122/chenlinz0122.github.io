@@ -461,8 +461,8 @@ html,body,#stage{overflow:clip}
   <linearGradient id="leafGold" x1="0" x2=".54" y1="0" y2="1"><stop stop-color="#fff7bd"/><stop offset=".34" stop-color="#ffdb79"/><stop offset=".71" stop-color="#e6952d"/><stop offset="1" stop-color="#ffc95c"/></linearGradient>
   <linearGradient id="berry" x2=".3" y2="1"><stop stop-color="#ff7552"/><stop offset=".46" stop-color="#ee4435"/><stop offset="1" stop-color="#a91e26"/></linearGradient>
   <linearGradient id="midnight" x1="0" x2=".45" y1="0" y2="1"><stop stop-color="#50749a"/><stop offset=".6" stop-color="#20416b"/><stop offset="1" stop-color="#0c2341"/></linearGradient>
-    <image id="lulu-happy" width="1122" height="1402" href="assets/264ea9497aff18fb.png"/>
-  <image id="lulu-mei" width="1122" height="1402" href="assets/a79bac95bc0475c4.png"/>
+    <image id="lulu-happy" width="1122" height="1402" href="assets/ccb87745ce4bba58.webp"/>
+  <image id="lulu-mei" width="1122" height="1402" href="assets/4951e91e9b2782c0.webp"/>
   <radialGradient id="irisDeep" cx=".5" cy=".28" r=".73">
  <stop stop-color="#202334"/><stop offset=".6" stop-color="#3a4255"/><stop offset=".89" stop-color="#688495"/><stop offset="1" stop-color="#485467"/>
 </radialGradient>
@@ -800,7 +800,7 @@ html,body,#stage{overflow:clip}
 
 <main id="stage" data-act="post">
  <div id="land" aria-hidden="true">
-   <img class="lulu-town-art" src="assets/1acff0d8868449f6.png" alt="">
+   <img class="lulu-town-art" src="assets/de9586996b34a390.webp" alt="">
    <div class="backdrop town lit"></div>
    <div class="backdrop city"></div>
    <div class="backdrop desk"></div>
@@ -2278,7 +2278,8 @@ function turn(to){
  if(writing)skipInk();
  turning=true;
  Music.effect('page',.84,to?.98:1.03);
- const axis=to?-1:1,amt=quiet?100:720;
+ if(quiet){writeLeaf(to,true);return}
+ const axis=to?-1:1,amt=720;
  animate($('sheet'),[{transform:'none'},{transform:'rotateY('+axis*60+'deg) translateX('+axis*6+'%)',opacity:.54,offset:.43},
   {transform:'rotateY('+axis*76+'deg)',opacity:.08,offset:.49},
   {transform:'rotateY('+(-axis*35)+'deg) translateX('+(-axis*5)+'%)',opacity:.18,offset:.51},
