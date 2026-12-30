@@ -453,8 +453,8 @@ html,body,#stage{overflow:clip}
 @media(min-aspect-ratio:17/20){.hasSlip .pal .breath{animation-play-state:running}}
 
 .postbrand .edition{font:12px/1.4 Georgia,serif;font-variant-numeric:tabular-nums;border:1px solid #ffdf9480;border-radius:5px;color:#f9d795;padding:0 4px;letter-spacing:.05em;align-self:center}
-.pal .earL{transform-origin:168px 146px}
-.pal .earR{transform-origin:383px 146px}
+.pal .earL{transform-origin:138px 161px}
+.pal .earR{transform-origin:412px 161px}
 .pal .rouge{transform-origin:275px 253px}
 .pal .nod{transition:transform .52s cubic-bezier(.33,.04,.24,1)}
 @media(prefers-reduced-motion:reduce){.pal .nod{transition:none}}
@@ -488,6 +488,19 @@ html,body,#stage{overflow:clip}
 <radialGradient id="skinMei"><stop stop-color="#fad165"/><stop offset=".81" stop-color="#fad165"/><stop offset="1" stop-color="#fad370" stop-opacity="0"/></radialGradient>
 <radialGradient id="skinLip"><stop stop-color="#f98432"/><stop offset=".74" stop-color="#f98431"/><stop offset="1" stop-color="#f98431" stop-opacity="0"/></radialGradient>
 
+<radialGradient id="butterLu" cx=".48" cy=".24" r=".76"><stop stop-color="#fff690"/><stop offset=".39" stop-color="#ffe972"/><stop offset=".68" stop-color="#ffcf4c"/><stop offset=".88" stop-color="#f9a938"/><stop offset="1" stop-color="#d67c21"/></radialGradient>
+<radialGradient id="amberLu" gradientUnits="userSpaceOnUse" cx="270" cy="302" r="205" gradientTransform="translate(0 121) scale(1 .6)"><stop stop-color="#ff9c04"/><stop offset=".58" stop-color="#ff9604"/><stop offset=".82" stop-color="#ffac20"/><stop offset="1" stop-color="#ffdb55"/></radialGradient>
+<radialGradient id="earLu" cx=".27" cy=".14" r=".86"><stop stop-color="#fff886"/><stop offset=".46" stop-color="#ffe568"/><stop offset=".73" stop-color="#ffcd4b"/><stop offset="1" stop-color="#e49b30"/></radialGradient>
+<radialGradient id="fruitLu" cx=".43" cy=".2" r=".78"><stop stop-color="#ffda50"/><stop offset=".56" stop-color="#ffad1d"/><stop offset=".87" stop-color="#ff8c08"/><stop offset="1" stop-color="#db6807"/></radialGradient>
+<radialGradient id="meltLu"><stop offset=".74" stop-color="white"/><stop offset=".9" stop-color="white" stop-opacity=".93"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="snoutLu" maskUnits="userSpaceOnUse" x="60" y="160" width="430" height="270"><ellipse cx="275" cy="304" rx="205" ry="119" fill="url(#meltLu)"/></mask>
+<g id="luTip"><path d="M32 22Q-1 21 -11 -14Q-18 -43 -6 -42Q23 -41 39 -17Z" fill="url(#earLu)"/><path d="M17 11Q-6 1 -6 -29Q11 -29 26 -12Z" fill="#f3a438" opacity=".24"/></g>
+<g id="luGold"><path d="M275 44Q268 23 276 17Q287 13 282 33L283 44Z" fill="#8c962b"/>
+<path d="M219 93C211 62 233 35 272 35C315 34 342 63 331 93Q329 104 320 109H231Q222 104 219 93" fill="url(#fruitLu)"/>
+<path d="M241 49Q246 44 255 44" fill="none" stroke="#ffe678" stroke-linecap="round" stroke-width="4.5" opacity=".69"/>
+<path id="luContour" d="M275 95C201 95 162 109 127 159 C102 194 72 217 72 280 C72 355 159 407 275 407 C391 407 478 355 478 280 C478 217 448 194 423 159 C388 109 349 95 275 95" fill="url(#butterLu)"/>
+<path d="M275 95C201 95 162 109 127 159 C102 194 72 217 72 280 C72 355 159 407 275 407 C391 407 478 355 478 280 C478 217 448 194 423 159 C388 109 349 95 275 95" fill="url(#amberLu)" mask="url(#snoutLu)"/>
+</g>
 <radialGradient id="earFur" cx=".47" cy=".16" r=".92">
 <stop stop-color="#ffdb78"/><stop offset=".34" stop-color="#fac653"/><stop offset=".73" stop-color="#f5b340"/><stop offset="1" stop-color="#c2731e"/></radialGradient>
 <radialGradient id="earShade"><stop stop-color="#e79b35" stop-opacity=".39"/><stop offset="1" stop-color="#e79b35" stop-opacity="0"/></radialGradient>
@@ -869,38 +882,33 @@ html,body,#stage{overflow:clip}
        <g class="wingR"><use href="#wing" transform="translate(542 270) rotate(7) scale(-1.28 1.28)"/></g>
       </g>
       <g class="lulu-peek"><g transform="translate(81 -27) scale(.221)"><g transform="scale(2)"><g class="pal lu" data-pal="lu" data-scene="post"><path d="M155 349H392L416 382Q300 449 131 382Z" fill="url(#neckGold)"/><g clip-path="url(#bodyLu)"><use href="#lulu-happy" transform="scale(.5)"/></g><g class="jump"><g class="breath">
- <g class="nod"><g transform="translate(0 5)"><g clip-path="url(#chinLu)">
- <g class="ear earL"><g transform="translate(161 138)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g><g class="ear earR"><g transform="translate(391 138)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g>
- <g clip-path="url(#luCrown)"><use href="#lulu-happy" transform="scale(.5)"/></g></g><g transform="translate(198 195) scale(1 1)">
- <ellipse rx="56" ry="38" fill="url(#skinEye)"/>
+ <g class="nod"><g transform="translate(0 5)"><g class="ear earL"><use href="#luTip" transform="translate(117 157)"/></g><g class="ear earR"><use href="#luTip" transform="translate(433 157) scale(-1 1)"/></g><use href="#luGold"/><g transform="translate(193 170) scale(.96 1.06)">
  <g class="eyelid">
  <clipPath id="eyepostluL" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyepostluL)">
  <rect width="68" height="58" x="-34" y="-31" fill="url(#milkEye)"/>
- <g class="pupil"><circle r="19.5" fill="url(#irisDeep)"/>
- <circle r="14.35" cy="-.6" fill="#211c1d"/>
+ <g class="pupil"><circle r="21.2" fill="url(#irisDeep)"/>
+ <circle r="17.8" cy="-.6" fill="url(#meiGloss)"/>
  <circle cx="6" cy="-8.5" r="4.5" fill="#fffdf8" opacity=".97"/>
  <circle cx="-7.5" cy="8.8" r="1.65" fill="#fff6df" opacity=".58"/></g></g>
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
- <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
- </g></g><g transform="translate(351 195) scale(1 1)">
- <ellipse rx="56" ry="38" fill="url(#skinEye)"/>
+ <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="1.7" stroke-linecap="round"/>
+ </g></g><g transform="translate(357 170) scale(.96 1.06)">
  <g class="eyelid">
  <clipPath id="eyepostluR" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyepostluR)">
  <rect width="68" height="58" x="-34" y="-31" fill="url(#milkEye)"/>
- <g class="pupil"><circle r="19.5" fill="url(#irisDeep)"/>
- <circle r="14.35" cy="-.6" fill="#211c1d"/>
+ <g class="pupil"><circle r="21.2" fill="url(#irisDeep)"/>
+ <circle r="17.8" cy="-.6" fill="url(#meiGloss)"/>
  <circle cx="6" cy="-8.5" r="4.5" fill="#fffdf8" opacity=".97"/>
  <circle cx="-7.5" cy="8.8" r="1.65" fill="#fff6df" opacity=".58"/></g></g>
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
- <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
+ <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="1.7" stroke-linecap="round"/>
  </g></g>
  <g class="rouge"><ellipse cx="153" cy="252" rx="50" ry="27" fill="url(#peach)"/><ellipse cx="398" cy="252" rx="50" ry="27" fill="url(#peach)"/></g>
- <g transform="translate(275 350)">
- <ellipse rx="61" ry="32" fill="url(#skinLip)"/>
+ <g transform="translate(275 342) scale(1.32 1)">
  <clipPath id="lipeyepostlu"><path class="lipClip"/></clipPath>
- <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="3.3" stroke-linejoin="round"/>
+ <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="2" stroke-linejoin="round"/>
  <g clip-path="url(#lipeyepostlu)"><path class="tongue" fill="#ff8682"/>
  <path class="teeth" fill="url(#tooth)"/></g>
  </g></g></g></g></g>
@@ -1139,38 +1147,33 @@ html,body,#stage{overflow:clip}
  </g>
  </g><g transform="rotate(3 270 416)">
 <g fill="#15274e" opacity=".44"><ellipse cx="68" cy="501" rx="49" ry="7"/><ellipse cx="463" cy="501" rx="43" ry="6"/></g><g transform="translate(-27 263) scale(.1727)"><g transform="scale(2)"><g class="pal lu" data-pal="lu" data-scene="lucky"><g class="jump"><g class="breath"><path d="M155 349H392L416 382Q300 449 131 382Z" fill="url(#neckGold)"/><g clip-path="url(#bodyLu)"><use href="#lulu-happy" transform="scale(.5)"/></g>
- <g class="nod"><g transform="translate(0 5)"><g clip-path="url(#chinLu)">
- <g class="ear earL"><g transform="translate(161 138)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g><g class="ear earR"><g transform="translate(391 138)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g>
- <g clip-path="url(#luCrown)"><use href="#lulu-happy" transform="scale(.5)"/></g></g><g transform="translate(198 195) scale(1 1)">
- <ellipse rx="56" ry="38" fill="url(#skinEye)"/>
+ <g class="nod"><g transform="translate(0 5)"><g class="ear earL"><use href="#luTip" transform="translate(117 157)"/></g><g class="ear earR"><use href="#luTip" transform="translate(433 157) scale(-1 1)"/></g><use href="#luGold"/><g transform="translate(193 170) scale(.96 1.06)">
  <g class="eyelid">
  <clipPath id="eyeluckyluL" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyeluckyluL)">
  <rect width="68" height="58" x="-34" y="-31" fill="url(#milkEye)"/>
- <g class="pupil"><circle r="19.5" fill="url(#irisDeep)"/>
- <circle r="14.35" cy="-.6" fill="#211c1d"/>
+ <g class="pupil"><circle r="21.2" fill="url(#irisDeep)"/>
+ <circle r="17.8" cy="-.6" fill="url(#meiGloss)"/>
  <circle cx="6" cy="-8.5" r="4.5" fill="#fffdf8" opacity=".97"/>
  <circle cx="-7.5" cy="8.8" r="1.65" fill="#fff6df" opacity=".58"/></g></g>
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
- <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
- </g></g><g transform="translate(351 195) scale(1 1)">
- <ellipse rx="56" ry="38" fill="url(#skinEye)"/>
+ <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="1.7" stroke-linecap="round"/>
+ </g></g><g transform="translate(357 170) scale(.96 1.06)">
  <g class="eyelid">
  <clipPath id="eyeluckyluR" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyeluckyluR)">
  <rect width="68" height="58" x="-34" y="-31" fill="url(#milkEye)"/>
- <g class="pupil"><circle r="19.5" fill="url(#irisDeep)"/>
- <circle r="14.35" cy="-.6" fill="#211c1d"/>
+ <g class="pupil"><circle r="21.2" fill="url(#irisDeep)"/>
+ <circle r="17.8" cy="-.6" fill="url(#meiGloss)"/>
  <circle cx="6" cy="-8.5" r="4.5" fill="#fffdf8" opacity=".97"/>
  <circle cx="-7.5" cy="8.8" r="1.65" fill="#fff6df" opacity=".58"/></g></g>
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
- <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
+ <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="1.7" stroke-linecap="round"/>
  </g></g>
  <g class="rouge"><ellipse cx="153" cy="252" rx="50" ry="27" fill="url(#peach)"/><ellipse cx="398" cy="252" rx="50" ry="27" fill="url(#peach)"/></g>
- <g transform="translate(275 350)">
- <ellipse rx="61" ry="32" fill="url(#skinLip)"/>
+ <g transform="translate(275 342) scale(1.32 1)">
  <clipPath id="lipeyeluckylu"><path class="lipClip"/></clipPath>
- <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="3.3" stroke-linejoin="round"/>
+ <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="2" stroke-linejoin="round"/>
  <g clip-path="url(#lipeyeluckylu)"><path class="tongue" fill="#ff8682"/>
  <path class="teeth" fill="url(#tooth)"/></g>
  </g></g></g></g></g>
@@ -1319,38 +1322,33 @@ html,body,#stage{overflow:clip}
    <g transform="translate(252 196)"><g class="footPivot"><g transform="scale(.15) translate(-551 -1374)"><g transform="scale(2)"><g class="pal lu" data-pal="lu" data-scene="finish"><g class="jump"><g class="breath"><path d="M155 349H392L416 382Q300 449 131 382Z" fill="url(#neckGold)"/><g clip-path="url(#bodyLu)"><path d="M353 417Q425 388 425 493Q420 510 346 503L344 426Z" fill="#9a211c"/><path d="M198 414Q120 387 126 493Q131 509 204 503L202 426Z" fill="url(#sleeveVelvet)"/><g clip-path="url(#luCore)"><g clip-path="url(#capCoat)"><use href="#lulu-happy" transform="scale(.5)"/></g></g></g>
  <g class="sleeveLinks" stroke="url(#sleeveVelvet)" stroke-width="72" stroke-linecap="round" fill="none" visibility="hidden"><path/><path/></g>
  <g class="otherPaw"><g clip-path="url(#luLeft)"><use href="#lulu-happy" transform="scale(.5)"/></g></g><g class="wave"><g clip-path="url(#capSleeve)"><use href="#lulu-happy" transform="scale(.5)"/></g></g>
- <g class="nod"><g transform="translate(0 5)"><g clip-path="url(#chinLu)">
- <g class="ear earL"><g transform="translate(161 138)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g><g class="ear earR"><g transform="translate(391 138)"><circle r="34" fill="url(#earFur)"/><ellipse cy="2" rx="26" ry="25" fill="url(#earShade)"/></g></g>
- <g clip-path="url(#luCrown)"><use href="#lulu-happy" transform="scale(.5)"/></g></g><g transform="translate(198 195) scale(1 1)">
- <ellipse rx="56" ry="38" fill="url(#skinEye)"/>
+ <g class="nod"><g transform="translate(0 5)"><g class="ear earL"><use href="#luTip" transform="translate(117 157)"/></g><g class="ear earR"><use href="#luTip" transform="translate(433 157) scale(-1 1)"/></g><use href="#luGold"/><g transform="translate(193 170) scale(.96 1.06)">
  <g class="eyelid">
  <clipPath id="eyefinishluL" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyefinishluL)">
  <rect width="68" height="58" x="-34" y="-31" fill="url(#milkEye)"/>
- <g class="pupil"><circle r="19.5" fill="url(#irisDeep)"/>
- <circle r="14.35" cy="-.6" fill="#211c1d"/>
+ <g class="pupil"><circle r="21.2" fill="url(#irisDeep)"/>
+ <circle r="17.8" cy="-.6" fill="url(#meiGloss)"/>
  <circle cx="6" cy="-8.5" r="4.5" fill="#fffdf8" opacity=".97"/>
  <circle cx="-7.5" cy="8.8" r="1.65" fill="#fff6df" opacity=".58"/></g></g>
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
- <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
- </g></g><g transform="translate(351 195) scale(1 1)">
- <ellipse rx="56" ry="38" fill="url(#skinEye)"/>
+ <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="1.7" stroke-linecap="round"/>
+ </g></g><g transform="translate(357 170) scale(.96 1.06)">
  <g class="eyelid">
  <clipPath id="eyefinishluR" clipPathUnits="userSpaceOnUse"><path class="aperture"/></clipPath>
  <g clip-path="url(#eyefinishluR)">
  <rect width="68" height="58" x="-34" y="-31" fill="url(#milkEye)"/>
- <g class="pupil"><circle r="19.5" fill="url(#irisDeep)"/>
- <circle r="14.35" cy="-.6" fill="#211c1d"/>
+ <g class="pupil"><circle r="21.2" fill="url(#irisDeep)"/>
+ <circle r="17.8" cy="-.6" fill="url(#meiGloss)"/>
  <circle cx="6" cy="-8.5" r="4.5" fill="#fffdf8" opacity=".97"/>
  <circle cx="-7.5" cy="8.8" r="1.65" fill="#fff6df" opacity=".58"/></g></g>
  <path class="eyeline" fill="none" stroke="#793719" stroke-linecap="round"/>
- <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="4.2" stroke-linecap="round"/>
+ <path class="brow" d="M-13 2 Q-1 -4 12 0" fill="none" stroke="#ae6329" stroke-width="1.7" stroke-linecap="round"/>
  </g></g>
  <g class="rouge"><ellipse cx="153" cy="252" rx="50" ry="27" fill="url(#peach)"/><ellipse cx="398" cy="252" rx="50" ry="27" fill="url(#peach)"/></g>
- <g transform="translate(275 350)">
- <ellipse rx="61" ry="32" fill="url(#skinLip)"/>
+ <g transform="translate(275 342) scale(1.32 1)">
  <clipPath id="lipeyefinishlu"><path class="lipClip"/></clipPath>
- <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="3.3" stroke-linejoin="round"/>
+ <path class="lips" fill="url(#lipColor)" stroke="#822b15" stroke-width="2" stroke-linejoin="round"/>
  <g clip-path="url(#lipeyefinishlu)"><path class="tongue" fill="#ff8682"/>
  <path class="teeth" fill="url(#tooth)"/></g>
  </g></g></g></g></g>
